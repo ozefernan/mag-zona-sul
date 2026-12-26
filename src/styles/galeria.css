@@ -33,6 +33,13 @@
 .mem-palavra > .mem-fita { position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 0; background: 0 0 / var(--fita) 100% repeat-x; -webkit-background-clip: text; background-clip: text; animation: mem-fita var(--tempo) linear infinite paused; opacity: 0; transition: opacity .5s ease; }
 .mem-palavra > .ativa { opacity: 1; }
 .mem-palavra.correndo > .mem-fita { animation-play-state: running; }
+/* no celular, em duas linhas da mesma largura: as letras dobram de tamanho e as fotos aparecem */
+@media (max-width: 700px) {
+  .mem-palavra { font-size: calc((100vw - 40px) * .287); line-height: .98; margin: 12px auto 32px; padding-top: .1em; }
+  .mem-palavra > .mem-fita { padding-top: inherit; }
+  .mem-palavra > span > span { display: block; }
+  .mem-palavra > span > span + span { font-size: 1.294em; line-height: .8; }
+}
 @keyframes mem-fita { to { background-position-x: calc(-1 * var(--fita)); } }
 @media (prefers-reduced-motion: reduce) { .mem-palavra > .mem-fita { animation: none; transition: none; } }
 .mem-base { display: flex; flex-direction: column; gap: 32px; }
