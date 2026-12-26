@@ -454,7 +454,4 @@ dialog.fechando { pointer-events: none; }
   .indice.carrossel b { grid-area: 2 / 1 / auto / -1; }
   .indice.carrossel i { grid-area: 1 / 2; line-height: 1; }
   .indice.carrossel span:not(.num) { grid-area: 3 / 1 / auto / -1; line-height: 1.45; }
-
-  .mem-eventos.carrossel { gap: 20px; }
-  .mem-eventos.carrossel > * { flex-basis: min(72%, 280px); }
 }
