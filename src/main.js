@@ -527,7 +527,7 @@ async function initGaleria() {
         } catch {
             return;
         }
-        const camada = el('span', { class: 'mem-fita', 'aria-hidden': 'true' }, 'Memórias');
+        const camada = el('span', { class: 'mem-fita', 'aria-hidden': 'true' }, ...palavra.firstElementChild.cloneNode(true).childNodes);
         // em "em", para acompanhar a palavra quando a janela muda de tamanho
         const largura = fita.largura / parseFloat(getComputedStyle(palavra).fontSize);
         camada.style.setProperty('--fita', `${largura}em`);

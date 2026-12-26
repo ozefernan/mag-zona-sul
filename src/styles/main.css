@@ -433,3 +433,25 @@ dialog.fechando { pointer-events: none; }
 .acamp.ativo .titulo .o { text-shadow: 0 0 40px color-mix(in srgb, var(--luz-1) 70%, transparent); }
 .acamp.ativo .reviver i { transform: translateX(6px); }
 .acamp .titulo .o { transition: text-shadow .6s ease; }
+
+/* ============================================
+   Carrossel: no celular, as listas de cards andam de lado para a página ficar mais curta.
+   O card seguinte aparece cortado na borda, para mostrar que tem mais. No computador nada muda.
+   ============================================ */
+@media (max-width: 700px) {
+  /* vai até a borda da tela; o respiro em cima e embaixo é para não cortar o brilho dos cards */
+  main .carrossel { --respiro: 32px; display: flex; flex-direction: row; align-items: stretch; gap: 12px; margin: calc(8px - var(--respiro)) -20px calc(-1 * var(--respiro)); padding: var(--respiro) 20px; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+  main .carrossel::-webkit-scrollbar { display: none; }
+  main .carrossel > * { flex: 0 0 min(84%, 320px); min-width: 0; scroll-snap-align: start; }
+  main .carrossel .mais { margin-top: auto; }
+  .valores.carrossel > * { flex-basis: min(68%, 260px); }
+  .hub-itens.carrossel .card { display: flex; }
+
+  /* índice: cada linha vira um card */
+  .indice.carrossel { border-top: 0; }
+  .indice.carrossel > * { flex-basis: min(76%, 290px); }
+  .indice.carrossel a { height: 100%; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; gap: 12px; align-items: start; padding: 22px; border: 1px solid var(--linha); border-radius: 20px; background: rgba(21, 21, 23, .4); }
+  .indice.carrossel b { grid-area: 2 / 1 / auto / -1; }
+  .indice.carrossel i { grid-area: 1 / 2; line-height: 1; }
+  .indice.carrossel span:not(.num) { grid-area: 3 / 1 / auto / -1; line-height: 1.45; }
+}
