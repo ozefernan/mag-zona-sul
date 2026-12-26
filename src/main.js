@@ -499,7 +499,7 @@ async function initGaleria() {
     }
     if (!albuns.length) return;
 
-    const eventos = el('ul', { class: 'mem-eventos carrossel' }, ...albuns.map(({ titulo, data, slug, total }) =>
+    const eventos = el('ul', { class: 'mem-eventos' }, ...albuns.map(({ titulo, data, slug, total }) =>
         el('li', {}, el('a', { href: `/galeria/#/${slug}` },
             el('b', { class: 'grande' }, titulo),
             el('small', {}, `${dataPorExtenso(data)} · `, el('i', {}, contarFotos(total)))))));
@@ -527,7 +527,7 @@ async function initGaleria() {
         } catch {
             return;
         }
-        const camada = el('span', { class: 'mem-fita', 'aria-hidden': 'true' }, 'Memórias');
+        const camada = el('span', { class: 'mem-fita', 'aria-hidden': 'true' }, ...palavra.firstElementChild.cloneNode(true).childNodes);
         // em "em", para acompanhar a palavra quando a janela muda de tamanho
         const largura = fita.largura / parseFloat(getComputedStyle(palavra).fontSize);
         camada.style.setProperty('--fita', `${largura}em`);
