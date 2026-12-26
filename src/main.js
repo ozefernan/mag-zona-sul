@@ -499,7 +499,7 @@ async function initGaleria() {
     }
     if (!albuns.length) return;
 
-    const eventos = el('ul', { class: 'mem-eventos' }, ...albuns.map(({ titulo, data, slug, total }) =>
+    const eventos = el('ul', { class: 'mem-eventos carrossel' }, ...albuns.map(({ titulo, data, slug, total }) =>
         el('li', {}, el('a', { href: `/galeria/#/${slug}` },
             el('b', { class: 'grande' }, titulo),
             el('small', {}, `${dataPorExtenso(data)} · `, el('i', {}, contarFotos(total)))))));
