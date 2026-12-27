@@ -34,6 +34,8 @@ export async function entrarComGoogle() {
     await client.auth.signIn.social({
         provider: 'google',
         callbackURL: `${location.origin}/estudos/`,
+        // o Neon acrescenta &error=motivo quando o login não se completa
+        errorCallbackURL: `${location.origin}/estudos/?google=falhou`,
     });
 }
 
