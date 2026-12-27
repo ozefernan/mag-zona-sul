@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { JSDOM } from 'jsdom';
 import { avisar, avisarErro, fecharAvisos, iniciarAvisos } from '../src/estudos/avisos.js';
-import { comPrazo, ErroClaro, explicarErro, insistir } from '../src/estudos/erros.js';
+import { comPrazo, ErroClaro, explicarErro, falhaDoGoogle, insistir } from '../src/estudos/erros.js';
 
 const site = { online: true, host: 'www.magzs.com.br' };
 const falha = (message, extra) => Object.assign(new Error(message), extra);
@@ -73,4 +73,11 @@ test('aviso: tenta de novo, não repete o mesmo e deixa o erro de campo no formu
     t.mock.timers.tick(7000);
     assert.equal(avisos().length, 0);
     fecharAvisos();
+});
+
+test('volta do Google sem entrar explica o que houve', () => {
+    assert.equal(falhaDoGoogle(''), '');
+    assert.equal(falhaDoGoogle('?error=INVALID_TOKEN'), '', 'link de senha vencido não é falha do Google');
+    assert.match(falhaDoGoogle('?google=falhou&error=access_denied'), /cancelou/);
+    assert.match(falhaDoGoogle('?google=falhou&error=state_mismatch'), /não se completou/);
 });
