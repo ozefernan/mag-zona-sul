@@ -6,7 +6,8 @@
 /* página */
 .galeria main > .luzes { height: 900px; -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent); mask-image: linear-gradient(to bottom, #000 45%, transparent); }
 .galeria .luz { animation: none; opacity: .35; }
-.galeria .topo .btn { font-size: 14px; }
+/* sem quebra: no Safari do iPhone o texto era espremido em três linhas */
+.galeria .topo .btn { flex: none; font-size: 14px; white-space: nowrap; }
 .galeria .rodape a { color: inherit; }
 .g-app { padding-top: 128px; padding-bottom: 96px; display: flex; flex-direction: column; align-items: stretch; gap: 32px; outline: none; }
 .g-app > .mais { align-self: flex-start; padding: 8px 0; margin-bottom: -16px; }
