@@ -8,7 +8,7 @@ import '../styles/estudos.css';
 import '../styles/natal.css';
 import * as api from './api.js';
 import { avisar, avisarErro, blocoFalha, fecharAviso, fecharAvisos, iniciarAvisos, ligarFalha } from './avisos.js';
-import { explicarErro } from './erros.js';
+import { explicarErro, falhaDoGoogle } from './erros.js';
 import { estudos, buscarEstudo, totalItens } from './conteudo/index.js';
 import { linkDaPassagem, porExtenso } from './livros.js';
 import { telaCaderno, cardCaderno, precarregarCaderno } from './caderno.js';
@@ -1030,6 +1030,9 @@ function entreAbas(y) {
         });
         return;
     }
-    if (estado.usuario) await iniciarAreaLogada();
-    else trocarTela(telaLogin);
+    const falha = falhaDoGoogle(location.search);
+    if (falha) history.replaceState(null, '', location.pathname + location.hash);
+    if (estado.usuario) return iniciarAreaLogada();
+    await trocarTela(telaLogin);
+    if (falha) avisar(falha, { acao: { rotulo: 'Tentar de novo', fazer: () => app.querySelector('#botaoGoogle')?.click() } });
 })();

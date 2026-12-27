@@ -47,6 +47,14 @@ export function explicarErro(erro, onde = { online: globalThis.navigator?.onLine
     return { tipo: 'servidor', texto: 'Algo deu errado do nosso lado.' };
 }
 
+/** Volta do Google sem entrar (?google=falhou&error=motivo): texto para a pessoa, ou '' se não houve falha */
+export function falhaDoGoogle(busca) {
+    const url = new URLSearchParams(busca);
+    if (!url.has('google')) return '';
+    if (url.get('error') === 'access_denied') return 'Você cancelou a entrada com o Google.';
+    return 'O login com o Google não se completou.';
+}
+
 export const mensagemErro = (erro) => explicarErro(erro).texto;
 
 const PRAZO = 20_000;
