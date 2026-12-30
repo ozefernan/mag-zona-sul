@@ -1263,6 +1263,8 @@ h1[tabindex="-1"]:focus { outline: none; }
   /* Estudos: a capa de ponta a ponta do conteúdo e o texto solto embaixo */
   .e-estudos { gap: 34px; }
   .e-estudos .card { padding: 0; gap: 8px; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .e-estudos .card + .card { padding-top: 34px; border-top: var(--divisa); }
+  .e-estudos .card + .card .c-selo { top: 56px; }
   .e-estudos .e-capa { height: 172px; margin: 0 0 8px; border-radius: 20px; }
 
   /* Minha conta e cadastro */
