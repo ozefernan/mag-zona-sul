@@ -36,6 +36,9 @@ import { buscarRevisao, telaRevisar } from './revisar.js';
 import { playlistMag } from './playlist.js';
 import { iniciarApresentacao } from './apresentacao.js';
 import { apagarNavegacao, atualizarNavegacao, ordemDaTela, SECOES, voltarPara } from './navegacao.js';
+import { contarVisita } from '../estatisticas.js';
+
+contarVisita();
 
 const app = document.getElementById('app');
 const caixaUsuario = document.getElementById('usuario');

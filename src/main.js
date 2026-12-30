@@ -20,6 +20,9 @@ import { initTemporada } from './temporada.js';
 import { fecharJanela } from './janela.js';
 import { iniciarTopo } from './topo.js';
 import { proximoEncontro, RETORNO } from './encontro.js';
+import { contarVisita } from './estatisticas.js';
+
+contarVisita();
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
