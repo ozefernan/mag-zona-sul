@@ -9,6 +9,11 @@ Textos, código e commits em português.
 - Em login, banco ou salvamento de dados, verifique o quanto precisar.
 - Faça só o que foi pedido. Liste outras melhorias no final.
 
+## Commits e branches
+
+- O autor dos commits é `Oséas Fernandes <30814017+ozefernan@users.noreply.github.com>`. Não ponha o Claude como autor, coautor ou assinatura em commits e PRs.
+- Antes de criar uma branch, pergunte o nome. Prefira nomes curtos, como `config`.
+
 ## O que o código não mostra
 
 - Não mude `slug`, ids de seção nem `campo` já publicados: o progresso e as anotações das pessoas são salvos por essas chaves.

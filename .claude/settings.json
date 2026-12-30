@@ -7,5 +7,10 @@
       "Bash(git reset --hard*)",
       "Bash(git clean *)"
     ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
   }
 }
