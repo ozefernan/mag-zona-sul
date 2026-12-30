@@ -226,7 +226,8 @@ export async function telaAdmin(ctx) {
             </label>
         </div>
         ${paraConfirmar ? `<p class="e-aviso v-aviso">${paraConfirmar === 1 ? 'Encontramos uma conta que pode ser de alguém da lista.' : `Encontramos contas que podem ser de ${paraConfirmar} pessoas da lista.`} <button type="button" class="e-link-hoje" id="verParecidas">Conferir</button></p>` : ''}
-        <section class="a-lista" id="lista" aria-label="Integrantes" aria-live="polite"></section>` : `
+        <p class="e-situacao" id="filtrado" role="status" hidden><span></span> <button type="button" class="e-link-hoje">Limpar filtros</button></p>
+        <section class="a-lista" id="lista" tabindex="-1" aria-label="Integrantes" aria-live="polite"></section>` : `
         <div class="card tracejado e-vazio">
             <h2 class="grande">Ninguém por aqui ainda</h2>
             <p>Assim que alguém salvar o cadastro, aparece nesta lista.</p>
@@ -239,6 +240,7 @@ export async function telaAdmin(ctx) {
     const celula = app.querySelector('#celula');
     const conta = app.querySelector('#conta');
     const ordem = app.querySelector('#ordem');
+    const filtrado = app.querySelector('#filtrado');
     const desenhar = () => {
         const termo = simplificar(busca.value.trim());
         const visiveis = pessoas
@@ -246,6 +248,9 @@ export async function telaAdmin(ctx) {
             .filter((p) => !conta.value || FILTROS[conta.value][1](p))
             .filter((p) => simplificar([p.nome, ...(p.areas || [])].join(' ')).includes(termo))
             .sort(ORDENS[ordem.value]);
+        // diz que há filtro ligado, para a pessoa não achar que falta gente na lista
+        filtrado.hidden = !busca.value.trim() && !celula.value && !conta.value;
+        filtrado.querySelector('span').textContent = `Mostrando ${visiveis.length} de ${pessoas.length}.`;
         app.querySelector('#lista').innerHTML =
             visiveis.map((p) => linhaPessoa(p, esc, contasLivres)).join('') || '<p class="e-situacao">Ninguém encontrado com essa busca.</p>';
     };
@@ -253,6 +258,11 @@ export async function telaAdmin(ctx) {
     celula.addEventListener('change', desenhar);
     conta.addEventListener('change', desenhar);
     ordem.addEventListener('change', desenhar);
+    filtrado.querySelector('button').addEventListener('click', () => {
+        for (const campo of [busca, celula, conta]) campo.value = '';
+        desenhar();
+        app.querySelector('#lista').focus({ preventScroll: true }); // o botão some junto com o aviso
+    });
     app.querySelector('#verParecidas')?.addEventListener('click', () => {
         conta.value = 'confirmar';
         desenhar();
