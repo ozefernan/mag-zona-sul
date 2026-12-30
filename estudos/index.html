@@ -30,6 +30,7 @@
     <script>
         addEventListener('error', function (e) {
             if (!e.target || e.target.tagName !== 'SCRIPT') return;
+            if (e.target.src.indexOf('/_vercel/') > 0) return; // contagem de visitas: bloqueador de anúncio não derruba o MAG Hub
             var avisar = function () {
                 document.getElementById('app').innerHTML = '<div class="card e-falha" role="alert"><p>Não foi possível abrir o MAG Hub. Confira sua internet e recarregue. Se o site estiver sendo atualizado, espere um minuto.</p><button class="btn" type="button" onclick="location.reload()">Recarregar</button></div>';
             };

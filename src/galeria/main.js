@@ -6,6 +6,9 @@ import '../styles/main.css';
 import '../styles/galeria.css';
 import { buscarAlbuns, cardAlbum, contarFotos, dataPorExtenso, el } from './comum.js';
 import { fecharVisor, mosaico } from './visor.js';
+import { contarVisita } from '../estatisticas.js';
+
+contarVisita();
 
 const app = document.getElementById('app');
 const TITULO = document.title;
