@@ -38,6 +38,10 @@ const TEMPORADAS = [
     },
 ];
 
+// Desligada até a temporada ser aprovada: sem selo, sem tela e sem troca de cores no site.
+// Para religar, troque para true. A prévia por ?temporada= funciona mesmo desligada.
+const LIGADA = false;
+
 const DIA = 86400000;
 // Ano em que as temporadas começam. Antes disso, a tela mostra a T1 como "em breve".
 const ESTREIA = 2027;
@@ -171,6 +175,8 @@ function desenharArvore(svg, p) {
 }
 
 export function initTemporada() {
+    const pedida = new URLSearchParams(location.search).get('temporada');
+    if (!LIGADA && !TEMPORADAS.some((t) => t.id === pedida)) return;
     const { t, data, emBreve } = temporadaDe(hojeSP());
     if (!t) return;
     const pr = progresso(t, data);
