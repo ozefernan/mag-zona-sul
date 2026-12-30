@@ -13,6 +13,8 @@ body.estudos { min-height: 100vh; }
 /* com o foco do teclado nele, o topo fica */
 .e-topo.fixo:has(:focus-visible) { transform: none; opacity: 1; }
 html:has(.estudos) { scroll-padding-top: 96px; }
+/* com uma lista aberta, essa margem faria a página rolar sozinha e o toque cairia em outra opção */
+html:has(.e-campo select:open) { scroll-padding-block: 0 !important; }
 .e-topo .wrap { gap: 12px; justify-content: flex-start; }
 .e-topo .marca { flex: none; }
 .e-topo .logo { width: calc(40px * 890.61 / 506.41); }
@@ -599,6 +601,7 @@ html:has(.estudos) { scroll-padding-top: 96px; }
 @media (max-width: 560px) { .a-numeros { grid-template-columns: repeat(2, 1fr); } }
 .a-numeros .hora { min-width: 0; }
 .a-lista { display: flex; flex-direction: column; gap: 8px; }
+.a-lista:focus { outline: none; }
 .a-nome { margin-right: auto; font-weight: 600; font-size: 17px; }
 .a-nome small { display: block; margin-top: 2px; font-weight: 400; font-size: 14px; color: var(--fraco); }
 .a-pessoa .e-mes-conta { text-align: right; }
@@ -1243,7 +1246,7 @@ h1[tabindex="-1"]:focus { outline: none; }
   .m-tela .n-lista.curta > li:nth-child(n + 4) { display: none; }
   .a-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; padding: 24px 0 18px; border-top: var(--divisa); }
   .a-filtros > :is(:first-child, :last-child) { grid-column: 1 / -1; }
-  .m-tela .v-aviso { margin-bottom: 14px; }
+  .m-tela :is(.v-aviso, #filtrado) { margin-bottom: 14px; }
 
   .m-tela .f-item { padding: 20px 0; border-top: 1px solid var(--linha2); }
 
