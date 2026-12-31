@@ -20,6 +20,7 @@ import { initTemporada } from './temporada.js';
 import { fecharJanela } from './janela.js';
 import { iniciarTopo } from './topo.js';
 import { proximoEncontro, RETORNO } from './encontro.js';
+import { iniciarAnoNovo } from './ano-novo.js';
 import { contarVisita } from './estatisticas.js';
 
 contarVisita();
@@ -102,7 +103,7 @@ function initTitulos() {
 function initEntrada() {
     const raiz = document.documentElement;
     const modo = raiz.dataset.abertura; // completa, curta ou nenhuma (decidido no <head> do index.html)
-    if (modo === 'nenhuma') { document.getElementById('abertura')?.remove(); return; }
+    if (modo === 'nenhuma') { document.getElementById('abertura')?.remove(); iniciarAnoNovo(false); return; }
     const curta = modo === 'curta';
     const titulo = document.querySelector('.hero .titulo');
     const linhas = titulo ? SplitText.create(titulo, { type: 'lines', mask: 'lines', linesClass: 'linha-txt' }).lines : [];
@@ -126,6 +127,7 @@ function initEntrada() {
         // Natal: as luzinhas descem da barra e acendem uma a uma
         .from('.natal-luzes', { opacity: 0, y: -40, duration: 1.2 }, 1.2)
         .from('.natal-luzes i', { opacity: 0.15, duration: 0.3, stagger: 0.05 }, 1.7)
+        .add(() => iniciarAnoNovo(true), 1.6)
         .timeScale(curta ? 1.7 : 1.25);
 
     if (!comAbertura) {
