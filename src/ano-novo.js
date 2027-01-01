@@ -1,5 +1,5 @@
 /**
- * Ano Novo: queima de fogos no topo da página inicial, com um "2027" escrito em faíscas.
+ * Ano Novo: no card do topo, a folha do 31 DEZ se solta, aparece o 01 JAN e os fogos escrevem "2027" em faíscas.
  * Começa sozinha à meia-noite do dia 1º (também para quem já está com a página aberta) e sai no fim do dia 3.
  * Toca uma vez por entrada, atrás do texto, e para quando o topo sai da tela. ?ano-novo mostra fora das datas.
  */
@@ -25,19 +25,17 @@ export function iniciarAnoNovo(entrada) {
 
 const ESPERA = 1.3; // segundos até o título e o card terminarem de entrar
 
-/** Opções em teste: ?ano-novo=fogos, folhinha, confete ou estrelinha. */
 function tocar() {
     const hero = document.querySelector('.hero');
     if (!hero || hero.querySelector('.fogos')) return;
-    const opcao = new URLSearchParams(location.search).get('ano-novo');
-    ({ folhinha, confete, estrelinha }[opcao] || fogos)(hero);
+    folhinha(hero);
 }
 
 /**
  * Tela de desenho no topo, atrás do texto (ou na frente). A cada quadro chama desenhar(dt, t, medidas), que devolve
  * false quando acabou. Para quando o topo sai da tela e se remove no fim.
  */
-function animar(hero, desenhar, naFrente = false) {
+function animar(hero, desenhar, { naFrente = false, espera = ESPERA } = {}) {
     const tela = document.createElement('canvas');
     tela.className = naFrente ? 'fogos na-frente' : 'fogos';
     tela.setAttribute('aria-hidden', 'true');
@@ -56,7 +54,7 @@ function animar(hero, desenhar, naFrente = false) {
         c.lineCap = 'round';
     };
     medir();
-    let t = -ESPERA;
+    let t = -espera;
     let antes = 0;
     let quadro = 0;
     const passo = (agora) => {
@@ -108,7 +106,7 @@ const FOGOS = [
 const SUBIDA = 0.8; // segundos do foguete até o estouro
 const ANO = { em: 1.2, segura: 2.6 };
 
-function fogos(hero) {
+function fogos(hero, espera) {
     const cores = coresDoSite();
     const faiscas = [];
     const foguetes = FOGOS.map(([t, x, y, tam], i) => ({ t, x, y, tam, cor: cores[i % cores.length] }));
@@ -156,7 +154,7 @@ function fogos(hero) {
             risco(c, s.x, s.y, s.x - s.vx * 0.06, s.y - s.vy * 0.06, s.cor, Math.min(1, resta * 1.6), s.g || 2);
         }
         return foguetes.length || faiscas.length;
-    });
+    }, { espera });
 }
 
 function cair(s, dt, freio, peso) {
@@ -214,7 +212,7 @@ function folhinha(hero) {
     gsap.timeline({ delay: ESPERA + 0.6, onComplete: () => folha.remove() })
         .set(folha, { transformOrigin: '12% 0%' })
         .to(folha, { rotate: 5, duration: 0.16, ease: 'sine.inOut', yoyo: true, repeat: 3 })
-        .to(folha, { rotate: 24, duration: 0.45, ease: 'back.in(2)', onComplete: () => { soltou = true; } })
+        .to(folha, { rotate: 24, duration: 0.45, ease: 'back.in(2)', onComplete: () => { soltou = true; fogos(hero, 0); } })
         .from(dia.querySelectorAll(':scope > b, :scope > small'), { scale: 0.6, duration: 0.7, ease: 'back.out(3)' })
         .to(folha, { y: 420, duration: 1.5, ease: 'power1.in' }, '<')
         .to(folha, { x: -70, rotate: -50, duration: 1.5, ease: 'sine.inOut' }, '<')
@@ -244,110 +242,5 @@ function folhinha(hero) {
             risco(c, s.x, s.y, s.x - s.vx * 0.06, s.y - s.vy * 0.06, s.cor, Math.min(1, (1 - s.vida / s.dura) * 1.6), 2.2);
         }
         return !estourou || faiscas.length;
-    }, true);
-}
-
-// ---------- Confete: dois canhões nos cantos e papel picado caindo ----------
-
-function confete(hero) {
-    const cores = coresDoSite();
-    const papeis = [];
-    const canhao = (x, y, lado, m) => {
-        for (let i = 0; i < (m.celular ? 38 : 80); i++) {
-            const ang = -Math.PI / 2 + lado * (0.08 + Math.random() * (m.celular ? 0.45 : 0.95));
-            const v = (m.celular ? 1700 : 2300) * (0.45 + Math.random() * 0.75);
-            papeis.push({ x, y, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, l: 5 + Math.random() * 5, a: 8 + Math.random() * 7, giro: Math.random() * 6, vg: (Math.random() - 0.5) * 9, tomba: Math.random() * 6, vt: 5 + Math.random() * 7, cor: cores[Math.floor(Math.random() * cores.length)] });
-        }
-    };
-    const tiros = [0, 0.35, 2.6];
-    animar(hero, (dt, t, m) => {
-        const { c } = m;
-        while (tiros.length && t >= tiros[0]) {
-            tiros.shift();
-            canhao(-10, m.chao * 0.95, 1, m);
-            canhao(m.L + 10, m.chao * 0.95, -1, m);
-        }
-        for (let i = papeis.length - 1; i >= 0; i--) {
-            const p = papeis[i];
-            cair(p, dt, 1.9, 260);
-            p.giro += p.vg * dt;
-            p.tomba += p.vt * dt;
-            p.x += Math.sin(p.tomba * 0.5) * 22 * dt;
-            if (p.y > m.A + 20 && p.vy > 0) { papeis.splice(i, 1); continue; }
-            c.save();
-            c.translate(p.x, p.y);
-            c.rotate(p.giro);
-            c.scale(1, Math.cos(p.tomba)); // o papel tomba no ar
-            c.globalAlpha = 0.9;
-            c.fillStyle = p.cor;
-            c.fillRect(-p.l / 2, -p.a / 2, p.l, p.a);
-            c.restore();
-        }
-        return tiros.length || papeis.length;
-    });
-}
-
-// ---------- Estrelinha: uma vela de faísca escreve 2027 à mão ----------
-
-const LETRA = [ // um traço por número, em caixa de 56 x 100
-    'M4 26 C8 -6 52 -4 48 28 C45 54 16 74 3 97 C18 90 34 101 54 94',
-    'M34 3 C6 2 -2 44 6 74 C14 106 44 102 51 66 C57 32 50 4 30 4',
-    'M4 26 C8 -6 52 -4 48 28 C45 54 16 74 3 97 C18 90 34 101 54 94',
-    'M3 8 C20 3 36 9 54 4 C40 32 26 62 20 98',
-];
-
-function estrelinha(hero) {
-    const [lima] = coresDoSite();
-    const pontos = [];
-    LETRA.forEach((d, n) => {
-        const traco = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        traco.setAttribute('d', d);
-        const total = traco.getTotalLength();
-        for (let k = 0; k <= 60; k++) {
-            const p = traco.getPointAtLength((total * k) / 60);
-            pontos.push({ x: p.x + n * 70 - 133, y: p.y - 50, comeco: k === 0 });
-        }
-    });
-    const ESCREVE = 2.8;
-    const APAGA = 5.8;
-    const faiscas = [];
-    animar(hero, (dt, t, m) => {
-        const { c } = m;
-        c.globalCompositeOperation = 'lighter';
-        const escala = m.celular ? 0.76 : 1.15;
-        const px = (p) => m.L / 2 + p.x * escala;
-        const py = (p) => alturaDoAno(m) + p.y * escala;
-        const ate = Math.min(pontos.length, Math.floor((t / ESCREVE) * pontos.length));
-        const alfa = Math.max(0, Math.min(1, (APAGA + 1 - t)));
-        // o traço de luz: brilho largo e fraco por baixo, miolo claro por cima
-        for (const [cor, g, a] of [[lima, 12, 0.16], [lima, 5, 0.55], ['#ffffff', 2, 0.9]]) {
-            c.globalAlpha = a * alfa * (0.9 + 0.1 * Math.sin(t * 23));
-            c.strokeStyle = cor;
-            c.lineWidth = g * (m.celular ? 0.75 : 1);
-            c.lineJoin = 'round';
-            c.beginPath();
-            for (let i = 0; i < ate; i++) c[pontos[i].comeco ? 'moveTo' : 'lineTo'](px(pontos[i]), py(pontos[i]));
-            c.stroke();
-        }
-        const solta = (x, y, v) => {
-            const ang = Math.random() * Math.PI * 2;
-            const f = v * (0.3 + Math.random());
-            faiscas.push({ x, y, vx: Math.cos(ang) * f, vy: Math.sin(ang) * f, vida: 0, dura: 0.25 + Math.random() * 0.55, cor: Math.random() < 0.5 ? lima : '#ffffff' });
-        };
-        if (ate > 0 && ate < pontos.length) {
-            const p = pontos[ate - 1];
-            for (let i = 0; i < 240 * dt; i++) solta(px(p), py(p), m.celular ? 190 : 270);
-        } else if (t > ESCREVE && t < APAGA && Math.random() < 30 * dt) {
-            const p = pontos[Math.floor(Math.random() * pontos.length)]; // brasas que ainda estalam
-            for (let i = 0; i < 4; i++) solta(px(p), py(p), 90);
-        }
-        for (let i = faiscas.length - 1; i >= 0; i--) {
-            const s = faiscas[i];
-            s.vida += dt;
-            if (s.vida >= s.dura) { faiscas.splice(i, 1); continue; }
-            cair(s, dt, 3, 240);
-            risco(c, s.x, s.y, s.x - s.vx * 0.05, s.y - s.vy * 0.05, s.cor, 1 - s.vida / s.dura, 1.6);
-        }
-        return t < APAGA + 1;
-    });
+    }, { naFrente: true });
 }
