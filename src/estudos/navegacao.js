@@ -50,5 +50,17 @@ export function atualizarNavegacao(slug, acesso, avisoNovo = false) {
 /** Fora da conta não há para onde ir */
 export const apagarNavegacao = () => barras().forEach((nav) => nav.replaceChildren());
 
-export const voltarPara = (secao = 'inicio') =>
-    `<a class="e-voltar" href="${SECOES[secao].href}"><i aria-hidden="true">←</i>Voltar para ${secao === 'inicio' ? 'o Início' : SECOES[secao].nome}</a>`;
+const linkVoltar = (href, nome) => `<a class="e-voltar" href="${href}"><i aria-hidden="true">←</i>Voltar para ${nome}</a>`;
+
+export const voltarPara = (secao = 'inicio') => linkVoltar(SECOES[secao].href, secao === 'inicio' ? 'o Início' : SECOES[secao].nome);
+
+/**
+ * Uma página do diário é aberta de vários lugares: volta para a tela de onde a pessoa veio.
+ * de: endereço da tela anterior; plano: slug quando a página é sobre um dia do plano, para quem chegou por um link
+ */
+export function voltarDoDiario(de, plano) {
+    if (de === '#/') return voltarPara();
+    if (de === SECOES.devocionais.href) return voltarPara('devocionais');
+    if (plano && (!de || de === `#/${plano}`)) return linkVoltar(`#/${plano}`, 'o plano');
+    return linkVoltar('#/diario', 'o diário');
+}

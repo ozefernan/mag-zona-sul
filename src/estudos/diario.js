@@ -10,8 +10,10 @@ import { ErroClaro } from './erros.js';
 import { porExtenso } from './livros.js';
 import { buscarComMemoria, esquecer } from './memoria.js';
 import { diaLocal } from './mural.js';
+import { voltarDoDiario } from './navegacao.js';
 import { PARTILHA_LIGADA } from './partilha-ligada.js';
 import { abrirPartilha, buscarPublicacoes, minhasPublicacoes, ligarMinhas } from './partilha.js';
+import { telaAnterior } from './transicao.js';
 
 const ESPERA_SALVAR = 900;
 const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -203,10 +205,11 @@ async function abrirEntrada({ api, estado }, [parte, slug, dia]) {
 }
 
 export async function telaEntrada(ctx, partes) {
-    const { app, estado, voltar, setCarregando } = ctx;
+    const { app, estado, setCarregando } = ctx;
     const { usuario } = estado;
     const tela = location.hash;
-    setCarregando(voltar('devocionais'));
+    const topo = voltarDoDiario(telaAnterior(), partes[0] === 'plano' && buscarEstudo(partes[1])?.slug);
+    setCarregando(topo);
     let aberta;
     let falha = '';
     try {
@@ -218,7 +221,7 @@ export async function telaEntrada(ctx, partes) {
     }
     if (estado.usuario !== usuario || location.hash !== tela) return;
     if (falha || !aberta) {
-        app.innerHTML = `${linkDoDiario}${falha || `
+        app.innerHTML = `${topo}${falha || `
             <div class="card tracejado e-vazio">
                 <h1 class="grande">Esta página não existe mais</h1>
                 <p>Ela pode ter sido apagada, ou o devocional saiu do ar.</p>
@@ -226,10 +229,8 @@ export async function telaEntrada(ctx, partes) {
         ligarFalha(app, () => telaEntrada(ctx, partes));
         return;
     }
-    desenharEntrada(ctx, aberta.entrada, !!aberta.nova);
+    desenharEntrada(ctx, topo, aberta.entrada, !!aberta.nova);
 }
-
-const linkDoDiario = '<a class="e-voltar" href="#/diario"><i aria-hidden="true">←</i>Voltar para o diário</a>';
 
 function campo(entrada, chave, esc) {
     const rapido = chave === 'hoje' || chave === 'livre';
@@ -240,7 +241,7 @@ function campo(entrada, chave, esc) {
         </label>`;
 }
 
-function desenharEntrada(ctx, entrada, nova) {
+function desenharEntrada(ctx, topo, entrada, nova) {
     const { app, esc, estado, api, alertaErro, carregandoBotao, pararBotao } = ctx;
     const { usuario } = estado;
     const origem = rotuloDaOrigem(entrada.origem);
@@ -248,7 +249,7 @@ function desenharEntrada(ctx, entrada, nova) {
     let apagada = false;
 
     app.innerHTML = `
-        ${linkDoDiario}
+        ${topo}
         <section class="e-topo-pagina col">
             <span class="tag">${esc(origem || 'Meu diário')}</span>
             <h1 class="titulo dr-titulo">${porExtensoDia(entrada.dia)}</h1>

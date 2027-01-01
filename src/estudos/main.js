@@ -997,8 +997,8 @@ iniciarRolagem();
 iniciarBarra();
 iniciarToques();
 let ordemAtual = ordemDaTela(slugDe(location.hash));
-window.addEventListener('hashchange', () => {
-    const entrada = novaEntrada();
+window.addEventListener('hashchange', (e) => {
+    const entrada = novaEntrada(e.oldURL);
     // um link novo anda para o lado em que a tela está na barra; subir para a lista é voltar
     const ordem = ordemDaTela(slugDe(location.hash));
     if (entrada.sentido === 'ida' && ordem < ordemAtual) entrada.sentido = 'volta';
