@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { JSDOM } from 'jsdom';
 import { proximoMag } from '../src/encontro.js';
 import { abasAdmin } from '../src/estudos/admin.js';
-import { apagarNavegacao, atualizarNavegacao, ordemDaTela, secaoDa } from '../src/estudos/navegacao.js';
+import { apagarNavegacao, atualizarNavegacao, ordemDaTela, secaoDa, voltarDoDiario } from '../src/estudos/navegacao.js';
 
 const com = (papel, permissoes = []) => ({ papel, permissoes, gcem: null });
 
@@ -49,6 +49,16 @@ test('navegação: a lista vem antes do detalhe, e as partes seguem a ordem da b
     const ordem = ['', 'mural', 'estudos', 'som-do-chamado-2026', 'devocionais', 'devocional', 'lideranca', 'admin', 'perfil'].map(ordemDaTela);
     assert.deepEqual(ordem, [...ordem].sort((a, b) => a - b));
     assert.equal(new Set(ordem).size, ordem.length);
+});
+
+test('página do diário: volta para a tela de onde a pessoa veio', () => {
+    const plano = '365-dias-com-jesus-2027';
+    const destino = (...args) => voltarDoDiario(...args).match(/href="([^"]+)"/)[1];
+    for (const de of ['#/', '#/devocionais', `#/${plano}`, '#/diario']) assert.equal(destino(de, plano), de);
+    // chegou por um link: a leitura volta para o plano, e o resto para o diário
+    assert.equal(destino(null, plano), `#/${plano}`);
+    assert.equal(destino(null, false), '#/diario');
+    assert.equal(destino('#/perfil', false), '#/diario');
 });
 
 test('abas da liderança: só quando há mais de uma', () => {

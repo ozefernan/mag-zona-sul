@@ -44,19 +44,35 @@ export function iniciarRolagem() {
         }
     }
     window.addEventListener('pagehide', salvarPosicao);
+    document.addEventListener('click', voltarPeloHistorico);
     // no iPhone, voltar arrastando a borda já tem animação do navegador
     window.addEventListener('popstate', (e) => { navegadorAnimou = !!e.hasUAVisualTransition; });
 }
 
-/** Chamar a cada troca de endereço: { sentido: 'ida' | 'volta' | '', y: rolagem da tela que abre } */
-export function novaEntrada() {
+/** De qual endereço a pessoa abriu esta tela ("#/diario"); null quando chegou direto por um link */
+export const telaAnterior = () => history.state?.de ?? null;
+
+/**
+ * O "Voltar para…" da tela volta de verdade quando leva ao lugar de onde a pessoa veio: a tela
+ * reaparece como estava, e o voltar do celular não reabre a que ela acabou de fechar.
+ */
+function voltarPeloHistorico(e) {
+    const link = e.target.closest?.('a.e-voltar');
+    if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (link.getAttribute('href') !== telaAnterior()) return;
+    e.preventDefault();
+    history.back();
+}
+
+/** Chamar a cada troca de endereço, com o endereço de onde a pessoa saiu: { sentido: 'ida' | 'volta' | '', y: rolagem da tela que abre } */
+export function novaEntrada(urlAnterior) {
     salvarPosicao();
     const conhecida = history.state?.tela;
     if (conhecida == null) {
         // link novo: o que estava "à frente" no histórico deixou de existir
         atual += 1;
         for (const n of Object.keys(posicoes)) if (n >= atual) delete posicoes[n];
-        history.replaceState({ tela: atual }, '');
+        history.replaceState({ tela: atual, de: new URL(urlAnterior).hash || '#/' }, '');
         return { sentido: 'ida', y: 0 };
     }
     const sentido = conhecida < atual ? 'volta' : conhecida > atual ? 'ida' : '';
