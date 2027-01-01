@@ -1365,7 +1365,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 
 /* ---------- MAG Hub na tela do celular (src/estudos/instalar.js) ---------- */
 .i-instalar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 14px; grid-column: 1 / -1; }
-.i-instalar img, .in-topo img { flex: none; border-radius: 23%; }
+.i-instalar img, .in-topo img { flex: none; border-radius: 23%; box-shadow: 0 0 0 1px var(--linha); }
 .i-instalar .col { flex: 1 1 12rem; gap: 4px; }
 .i-instalar .grande { font-size: 20px; }
 .i-instalar p { margin: 0; font-size: 15px; }
