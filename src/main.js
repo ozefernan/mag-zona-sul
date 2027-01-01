@@ -14,12 +14,12 @@ import '@fontsource/silkscreen/latin-400.css';
 import '@fontsource/caveat/latin-700.css';
 import './styles/main.css';
 import './styles/galeria.css';
-import './styles/natal.css';
 import { buscarAlbuns, contarFotos, dataPorExtenso, el, fitaDeFotos } from './galeria/comum.js';
 import { initTemporada } from './temporada.js';
 import { fecharJanela } from './janela.js';
 import { iniciarTopo } from './topo.js';
 import { proximoEncontro, RETORNO } from './encontro.js';
+import { iniciarAnoNovo } from './ano-novo.js';
 import { contarVisita } from './estatisticas.js';
 
 contarVisita();
@@ -102,7 +102,7 @@ function initTitulos() {
 function initEntrada() {
     const raiz = document.documentElement;
     const modo = raiz.dataset.abertura; // completa, curta ou nenhuma (decidido no <head> do index.html)
-    if (modo === 'nenhuma') { document.getElementById('abertura')?.remove(); return; }
+    if (modo === 'nenhuma') { document.getElementById('abertura')?.remove(); iniciarAnoNovo(false); return; }
     const curta = modo === 'curta';
     const titulo = document.querySelector('.hero .titulo');
     const linhas = titulo ? SplitText.create(titulo, { type: 'lines', mask: 'lines', linesClass: 'linha-txt' }).lines : [];
@@ -123,9 +123,7 @@ function initEntrada() {
         .to('.entra', { opacity: 1, y: 0, duration: 1.1, stagger: 0.12 }, 0.7)
         .to('.mag-fundo', { opacity: 1, yPercent: 0, duration: 2.4, ease: 'expo.out' }, 0.5)
         .to('.faixa', { opacity: 1, duration: 1 }, 1.2)
-        // Natal: as luzinhas descem da barra e acendem uma a uma
-        .from('.natal-luzes', { opacity: 0, y: -40, duration: 1.2 }, 1.2)
-        .from('.natal-luzes i', { opacity: 0.15, duration: 0.3, stagger: 0.05 }, 1.7)
+        .add(() => iniciarAnoNovo(true), 0)
         .timeScale(curta ? 1.7 : 1.25);
 
     if (!comAbertura) {

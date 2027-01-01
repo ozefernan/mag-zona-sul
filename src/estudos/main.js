@@ -5,7 +5,6 @@ import '@fontsource/anton/latin-400.css';
 import '@fontsource/silkscreen/latin-400.css';
 import '../styles/main.css';
 import '../styles/estudos.css';
-import '../styles/natal.css';
 import * as api from './api.js';
 import { avisar, avisarErro, blocoFalha, fecharAviso, fecharAvisos, iniciarAvisos, ligarFalha } from './avisos.js';
 import { explicarErro, falhaDoGoogle } from './erros.js';
