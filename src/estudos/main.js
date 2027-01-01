@@ -33,6 +33,7 @@ import { blocoTrechos, buscarPublicacoes, cartaoDoMag, ligarTrechos, telaEscreve
 import { PARTILHA_LIGADA } from './partilha-ligada.js';
 import { buscarRevisao, telaRevisar } from './revisar.js';
 import { playlistMag } from './playlist.js';
+import { iniciarInstalacao, telaInstalar } from './instalar.js';
 import { iniciarApresentacao } from './apresentacao.js';
 import { apagarNavegacao, atualizarNavegacao, ordemDaTela, SECOES, voltarPara } from './navegacao.js';
 import { contarVisita } from '../estatisticas.js';
@@ -780,8 +781,15 @@ const telaLideranca = (slug) => {
     return alvo && pode(estado.acesso, alvo.permissao) ? alvo : null;
 };
 
+/** Sem conta aberta: o login, ou a tela de instalar, que pode ser vista por qualquer pessoa */
+function telaFora() {
+    if (slugDe(location.hash) !== 'instalar') return telaLogin();
+    caixaUsuario.hidden = true;
+    telaInstalar(ctx);
+}
+
 function desenharTela() {
-    if (!estado.usuario) return telaLogin();
+    if (!estado.usuario) return telaFora();
     if (estado.falha) return telaFalha();
     const slug = slugDe(location.hash);
     const [parte, ...resto] = slug.split('/'); // "diario/novo", "devocionais/<id>"
@@ -790,8 +798,9 @@ function desenharTela() {
     document.body.dataset.temporada = estudo?.temporada || '';
     if (!estudo?.temporada) delete document.body.dataset.temporada;
     // no cadastro, na agenda e na administração o botão só atrapalharia
-    botaoFeedback.hidden = ['perfil', 'devocional', 'diario', 'escrever-devocional', 'lideranca', ...Object.keys(TELAS_LIDERANCA)].includes(parte);
+    botaoFeedback.hidden = ['perfil', 'instalar', 'devocional', 'diario', 'escrever-devocional', 'lideranca', ...Object.keys(TELAS_LIDERANCA)].includes(parte);
     if (slug === 'perfil') telaPerfil(ctx);
+    else if (slug === 'instalar') telaInstalar(ctx);
     else if (slug === 'devocional') return telaDevocional(ctx);
     // o líder de um GCEM vê os dados das pessoas no próprio painel; links antigos continuam valendo
     else if (slug === 'admin' && estado.acesso.gcem) location.replace('#/gcem');
@@ -891,7 +900,7 @@ const avisarFaltaPerfil = (erro) => avisarErro(erro, { oque: 'Não foi possível
 
 async function iniciarAreaLogada() {
     const usuario = estado.usuario;
-    if (!usuario) return trocarTela(telaLogin);
+    if (!usuario) return trocarTela(telaFora);
     caixaUsuario.hidden = false;
     estado.falha = null;
     setCarregando();
@@ -996,6 +1005,7 @@ document.getElementById('botaoSair').addEventListener('click', async () => {
 iniciarRolagem();
 iniciarBarra();
 iniciarToques();
+iniciarInstalacao(() => app.querySelector('.in-topo') && telaInstalar(ctx));
 let ordemAtual = ordemDaTela(slugDe(location.hash));
 window.addEventListener('hashchange', (e) => {
     const entrada = novaEntrada(e.oldURL);
@@ -1003,8 +1013,8 @@ window.addEventListener('hashchange', (e) => {
     const ordem = ordemDaTela(slugDe(location.hash));
     if (entrada.sentido === 'ida' && ordem < ordemAtual) entrada.sentido = 'volta';
     ordemAtual = ordem;
-    // fora da conta todo endereço mostra o login: se ele já está na tela, fica como está
-    if (!estado.usuario && app.querySelector('#formAuth')) return;
+    // fora da conta os outros endereços mostram o login: se ele já está na tela, fica como está
+    if (!estado.usuario && app.querySelector('#formAuth') && slugDe(location.hash) !== 'instalar') return;
     trocarTela(abrirTela, { ...entrada, ...entreAbas(entrada.y) }).then(apresentar);
 });
 
@@ -1035,6 +1045,6 @@ function entreAbas(y) {
     const falha = falhaDoGoogle(location.search);
     if (falha) history.replaceState(null, '', location.pathname + location.hash);
     if (estado.usuario) return iniciarAreaLogada();
-    await trocarTela(telaLogin);
+    await trocarTela(falha ? telaLogin : telaFora);
     if (falha) avisar(falha, { acao: { rotulo: 'Tentar de novo', fazer: () => app.querySelector('#botaoGoogle')?.click() } });
 })();

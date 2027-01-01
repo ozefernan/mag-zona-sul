@@ -17,7 +17,7 @@ const ORDEM = [...Object.keys(SECOES), 'conta'];
 export function secaoDa(slug) {
     if (!slug || slug === 'mural') return 'inicio';
     const [parte] = slug.split('/'); // "diario/novo" fica na mesma parte que "diario"
-    if (slug === 'perfil') return 'conta';
+    if (slug === 'perfil' || slug === 'instalar') return 'conta';
     if (DEVOCIONAL.includes(parte)) return 'devocionais';
     return LIDERANCA.includes(slug) ? 'lideranca' : 'estudos';
 }
