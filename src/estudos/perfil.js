@@ -2,6 +2,7 @@
 // um passo de boas-vindas, só com o essencial; o resto fica em Minha conta. Nome e aceite são obrigatórios; a
 // liderança só vê o cadastro e o progresso de quem aceitou (regra garantida no banco).
 
+import { instalado } from './instalar.js';
 import { mascarar, mascaraTelefone, mascaraData, mascaraInstagram, dataParaIso, isoParaData } from './mascaras.js';
 
 // mesmos GCEMs (células) das inscrições do ACAMP 2K26
@@ -138,7 +139,8 @@ export function telaPerfil(ctx) {
             <span class="tag">Informações da conta</span>
             <h1 class="titulo">Minha <span class="o">conta</span></h1>
             <p class="lead">Seus dados no MAG. Mude quando precisar.</p>
-            <p class="e-situacao" id="faltaPerfil"></p>`}
+            <p class="e-situacao" id="faltaPerfil"></p>
+            ${instalado() ? '' : '<a class="e-escrever" href="#/instalar">MAG Hub no seu celular →</a>'}`}
         </section>
         <form class="p-form" id="formPerfil" novalidate>
             ${primeiroPasso ? `

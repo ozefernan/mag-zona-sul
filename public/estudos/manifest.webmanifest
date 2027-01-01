@@ -1,0 +1,17 @@
+{
+  "id": "/estudos/",
+  "name": "MAG Hub",
+  "short_name": "MAG Hub",
+  "description": "Leitura do dia, devocional e avisos do MAG Zona Sul.",
+  "lang": "pt-BR",
+  "start_url": "/estudos/",
+  "scope": "/estudos/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    { "src": "/assets/icons/hub-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/hub-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icons/hub-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

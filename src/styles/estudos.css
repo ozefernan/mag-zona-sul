@@ -1362,3 +1362,15 @@ h1[tabindex="-1"]:focus { outline: none; }
   .dr-oracao summary { min-height: 44px; padding: 10px 0; }
 }
 @media (max-width: 380px) { .d-momento .d-min { grid-column: 1 / 3; } }
+
+/* ---------- MAG Hub na tela do celular (src/estudos/instalar.js) ---------- */
+.i-instalar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 14px; grid-column: 1 / -1; }
+.i-instalar img, .in-topo img { flex: none; border-radius: 23%; }
+.i-instalar .col { flex: 1 1 12rem; gap: 4px; }
+.i-instalar .grande { font-size: 20px; }
+.i-instalar p { margin: 0; font-size: 15px; }
+@media (max-width: 760px) { .i-instalar { margin: 6px 0 18px; } }
+.in-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
+.in-topo .col { flex: 1 1 18rem; }
+.in-botao { align-self: flex-start; }
+.in-icone { vertical-align: -4px; color: var(--destaque); }

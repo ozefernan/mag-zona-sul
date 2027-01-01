@@ -4,6 +4,7 @@ import { proximoMag } from '../encontro.js';
 import { tituloComAjuda } from './ajuda.js';
 import { avisar } from './avisos.js';
 import { totalItens } from './conteudo/index.js';
+import { conviteInstalar, ligarConvite } from './instalar.js';
 import { blocoMural, mostrarFotos, noMural } from './mural.js';
 import { convitePerfil } from './perfil.js';
 
@@ -29,6 +30,7 @@ export function telaInicio(estudos, ctx) {
         <div class="i-grade ${classes}">
             ${plano ? leitura(plano, ctx) : ''}
             ${blocoMural(avisos, esc, estado.muralVisto)}
+            ${convite ? '' : conviteInstalar()}
             ${caderno ? cartaoCaderno(caderno, ctx) : ''}
             ${cartaoMag()}
             ${plano?.versiculo ? `
@@ -40,6 +42,7 @@ export function telaInicio(estudos, ctx) {
     app.querySelectorAll('[data-marcar]').forEach((el) =>
         el.addEventListener('click', () => marcarLeitura(plano, el.dataset.marcar, () => telaInicio(estudos, ctx), ctx))
     );
+    ligarConvite(app);
     mostrarFotos(app, avisos, api);
 }
 
